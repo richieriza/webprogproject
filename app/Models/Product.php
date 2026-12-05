@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
@@ -12,20 +13,30 @@ class Product extends Model
         'description',
         'price',
         'stock',
-        'image'
+        'image',
     ];
 
-    public function category() {
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
-    public function getImageUrlAttribute() {
-        if(str_starts_with($this->image, 'http')) {
-            return $this->image;
-        }
-        if(str_starts_with($this->image, 'images/')) {
-            return asset($this->images);
-        }
-        return asset('storage/' . $this->images);
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $image = $this->image;
+
+                if (str_starts_with($image, 'http')) {
+                    return $image;
+                }
+
+                if (str_starts_with($image, 'images/')) {
+                    return asset($image);
+                }
+
+                return asset('storage/' . $image);
+            }
+        );
     }
 }
