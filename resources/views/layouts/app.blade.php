@@ -12,12 +12,18 @@
         :root {
             --brand: #3a5a40;
             --brand-dark: #2f4a34;
-            --detail: #edc531;
-            --detail-dark: #d9b02a;
+            --detail: #D8B965;
+            --detail-dark: #c4a759;
         }
         body {
             font-family: 'Nunito', sans-serif;
             min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(33, 37, 41, 0.20), rgba(33, 37, 41, 0.88)),
+                url('{{ asset('images/background/background.png') }}');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
         .navbar { background: var(--brand); }
         .navbar .navbar-brand { font-weight: 700; color: #fff; }
@@ -61,7 +67,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->is('register') ? 'active' : '' }}" href="{{ url('/register') }}">Register</a></li>
                 @else
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}">{{ auth()->user()->full_name }}</a>
+                        <a class="nav-link {{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}">{{ auth()->user()->username }}</a>
                     </li>
                     <li class="nav-item">
                         <form method="POST" action="{{ url('/logout') }}">
