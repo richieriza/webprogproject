@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\ProductController;
 use App\Models\Product;
 use App\Models\User;
@@ -11,6 +13,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [ProductController::class, 'home']);
 Route::get('/search', [ProductController::class, 'search']);
 Route::get('/products/{product}', [ProductController::class, 'show']);
+
+Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function() {
+    Route::resource('products', AdminProductController::class)->except(['show', 'destroy']);
+    Route::resource('categories', AdminCategoryController::class)->only(['index', 'store', 'update']);
+});
 
 Route::get('/dev-login/{role}', function ($role) {
     Auth::login(User::where('role', $role)->firstOrFail());
