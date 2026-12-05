@@ -2,10 +2,12 @@
 @section('title', $product->name . ' - TokAPedia')
 
 @section('content')
-    <div class="row g-4">
+    <div class="row g-4 align-items-center mt-4">
         <div class="col-md-5">
-            <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                 class="img-fluid rounded w-100" style="object-fit: cover;">
+            <div class="bg-white rounded p-3 text-center">
+                <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
+                    class="img-fluid" style="max-height: 420px; object-fit: contain;">
+            </div>
         </div>
 
         <div class="col-md-7">
