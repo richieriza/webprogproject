@@ -3,9 +3,11 @@
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\ProductController;
-use App\Models\Product;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionController;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,10 +30,28 @@ Route::get('/dev-logout', function () {
     return redirect('/');
 });
 
-Route::post('/cart', function (Request $request) {
-    $product = Product::findOrFail($request->product_id);
-    $request->merge(['quantity' => $request->filled('quantity') ? $request->quantity : 1]);
-    $request->validate(['quantity' => "required|integer|min:1|max:{$product->stock}"]);
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
 
-    return redirect('/')->with('success', 'Added to cart (stub)');
-})->name('cart.add');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+Route::middleware('role:member')->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart', [CartController::class, 'add'])->name('cart.add');
+    Route::patch('/cart/{cart}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/{cart}', [CartController::class, 'destroy'])->name('cart.destroy');
+    Route::get('/checkout', [TransactionController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout', [TransactionController::class, 'process'])->name('checkout.process');
+    Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
+    Route::get('/history', [TransactionController::class, 'history'])->name('history');
+});
+
+Route::redirect('/home', '/');

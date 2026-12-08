@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained();
             $table->integer('total_price');
-            $table->integer('shipping_address');
+            $table->text('shipping_address');
             $table->timestamps();
         });
     }
