@@ -26,7 +26,7 @@
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
                         <input type="number" name="quantity"
                                class="form-control w-25 @error('quantity') is-invalid @enderror"
-                               value="{{ old('quantity', 1) }}">
+                               value="{{ old('quantity', 1) }}" min="1" max="{{ $product->stock }}">
                         <button type="submit" class="btn btn-brand flex-grow-1">Add to Cart</button>
                     </form>
                 @endif
