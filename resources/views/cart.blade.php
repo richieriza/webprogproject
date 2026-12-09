@@ -2,7 +2,7 @@
 @section('title', 'Cart - TokAPedia')
 
 @section('content')
-    <h3 class="mb-3">My Cart</h3>
+    <h3 class="mb-3">Cart Page</h3>
 
     @if($cartItems->isEmpty())
         <div class="card p-4 text-center">
@@ -10,7 +10,7 @@
             <a href="{{ url('/') }}" class="btn btn-brand">Continue Shopping</a>
         </div>
     @else
-        <div class="card p-3">
+        <div class="card p-2">
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
@@ -26,8 +26,10 @@
                         @foreach($cartItems as $cart)
                             <tr>
                                 <td>
-                                    <img src="{{ $cart->product->image_url }}" width="50" height="50" style="object-fit:cover" class="rounded me-2">
-                                    {{ $cart->product->name }}
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ $cart->product->image_url }}" width="50" height="50" style="object-fit:cover" class="rounded me-2">
+                                        {{ $cart->product->name }}
+                                    </div>
                                 </td>
                                 <td>Rp {{ number_format($cart->product->price, 0, ',', '.') }}</td>
                                 <td>

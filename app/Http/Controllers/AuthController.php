@@ -31,7 +31,7 @@ class AuthController extends Controller
             'role'      => 'member',
         ]);
         Auth::login($user);
-        return redirect()->route('home')->with(
+        return redirect()->route('/home')->with(
             'success', 'Registration successful. Welcome to TokAPedia!'
         );
     }
@@ -49,7 +49,7 @@ class AuthController extends Controller
 
         if (Auth::attempt([$field => $request->login, 'password' => $request->password])) {
             $request->session()->regenerate();
-            return redirect()->intended('home');
+            return redirect()->intended('/home');
         }
 
         return back()->withErrors([

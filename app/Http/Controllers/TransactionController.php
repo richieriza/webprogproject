@@ -20,7 +20,6 @@ class TransactionController extends Controller
         if ($cartItems->isEmpty()) {
             return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
         }
-
         $totalPrice = $cartItems->sum(function ($item) {
             return $item->product->price * $item->quantity;
         });
@@ -45,7 +44,6 @@ class TransactionController extends Controller
                 $totalPrice = 0;
                 $lines = [];
 
-                // Lock products and verify latest stock before making any changes
                 foreach ($cartItems as $item) {
                     $product = Product::lockForUpdate()->find($item->product_id);
 
@@ -56,38 +54,31 @@ class TransactionController extends Controller
                     $totalPrice += $product->price * $item->quantity;
                     $lines[] = [$product, $item->quantity];
                 }
-
-                // Create the transaction
                 $transaction = $user->transactions()->create([
                     'total_price'      => $totalPrice,
                     'shipping_address' => $request->shipping_address,
                 ]);
-
-                // Attach products to the transaction and reduce stock
                 foreach ($lines as [$product, $qty]) {
                     TransactionDetail::create([
                         'transaction_id' => $transaction->id,
                         'product_id'     => $product->id,
                         'quantity'       => $qty,
-                        'price'          => $product->price,   // price at time of purchase
+                        'price'          => $product->price,
                     ]);
                     $product->decrement('stock', $qty);
                 }
-
-                // Clear the user's cart
                 $user->carts()->delete();
 
                 return $transaction;
             });
-    } catch (\Exception $e) {
+        } catch (\Exception $e) {
         return redirect()->route('cart.index')->with('error', $e->getMessage());
-    }
+        }
 
     return redirect()->route('transactions.show', $transaction)->with('success', 'Transaction completed successfully.');
     }
 
     public function show(Transaction $transaction) {
-        abort_if($transaction->user_id !== auth()->id(), 403);
         $transaction->load('details.product');
         return view('transaction.receipt', compact('transaction'));
     }

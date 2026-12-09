@@ -8,7 +8,12 @@
         <div class="table-responsive">
             <table class="table align-middle mb-0">
                 <thead>
-                    <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                    </tr>
                 </thead>
                 <tbody>
                     @foreach($cartItems as $cart)
@@ -32,7 +37,7 @@
             <textarea name="shipping_address" rows="3" class="form-control">{{ old('shipping_address', auth()->user()->address) }}</textarea>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('cart.index') }}" class="btn btn-outline-secondary">Back to Cart</a>
+            <a href="{{ route('cart.index') }}" class="btn btn-outline-warning">Back to Cart</a>
             <button type="submit" class="btn btn-brand flex-grow-1">Process Checkout</button>
         </div>
     </form>

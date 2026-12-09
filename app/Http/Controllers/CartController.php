@@ -19,7 +19,6 @@ class CartController extends Controller
     }
 
     public function add(Request $request) {
-        
         $validated = $request->validate([
         'product_id' => 'required|exists:products,id',
         'quantity'   => 'required|integer|min:1',
@@ -27,14 +26,12 @@ class CartController extends Controller
 
         $product = Product::findOrFail($validated['product_id']);
         $quantity = (int) $validated['quantity'];
-
         $cartItem = auth()->user()->carts()->where('product_id', $product->id)->first();
         $currentQty = $cartItem ? $cartItem->quantity : 0;
 
         if ($currentQty + $quantity > $product->stock) {
             return back()->witherrors(['quantity' => 'Stock Unavailable']);
         }
-
         if ($cartItem) {
         $cartItem->increment('quantity', $quantity);
         } else {
@@ -43,12 +40,11 @@ class CartController extends Controller
                 'quantity'   => $quantity,
             ]);
         }
+        
         return redirect()->route('cart.index')->with('success', 'Product was added to cart.');
     }
 
     public function update(Request $request, Cart $cart) {
-        abort_if($cart->user_id !== auth()->id(), 403);
-        
         $validated =$request->validate([
             'quantity' => 'required|integer|min:1',
         ]);
@@ -58,8 +54,6 @@ class CartController extends Controller
     }
 
     public function destroy(Cart $cart) {
-        abort_if($cart->user_id !== auth()->id(), 403);
-
         $cart->delete();
 
         return redirect()->route('cart.index')->with('success', 'Item was removed from cart.');

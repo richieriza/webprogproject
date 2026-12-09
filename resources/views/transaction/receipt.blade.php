@@ -5,16 +5,27 @@
     <h3 class="mb-3">Transaction Receipt</h3>
 
     <div class="card p-3 mb-3">
-        <div><strong>Transaction ID:</strong> #{{ sprintf('TR%03d', $transaction->id) }}</div>
-        <div><strong>Date:</strong> {{ $transaction->created_at->format('Y-m-d') }}</div>
-        <div><strong>Shipping Address:</strong> {{ $transaction->shipping_address }}</div>
+        <div>
+            <strong>Transaction ID:</strong> {{ sprintf('TR%03d', $transaction->id) }}
+        </div>
+        <div>
+            <strong>Date:</strong> {{ $transaction->created_at->format('Y-m-d') }}
+        </div>
+        <div>
+            <strong>Shipping Address:</strong> {{ $transaction->shipping_address }}
+        </div>
     </div>
 
     <div class="card p-3 mb-3">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
                 <thead>
-                    <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                    </tr>
                 </thead>
                 <tbody>
                     @foreach($transaction->details as $detail)

@@ -14,7 +14,12 @@
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
-                        <tr><th>ID</th><th>Date</th><th>Total</th><th></th></tr>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
                     </thead>
                     <tbody>
                         @foreach($transactions as $t)
