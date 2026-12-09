@@ -7,8 +7,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransactionController;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 
@@ -19,15 +17,6 @@ Route::get('/products/{product}', [ProductController::class, 'show']);
 Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function() {
     Route::resource('products', AdminProductController::class)->except(['show', 'destroy']);
     Route::resource('categories', AdminCategoryController::class)->only(['index', 'store', 'update']);
-});
-
-Route::get('/dev-login/{role}', function ($role) {
-    Auth::login(User::where('role', $role)->firstOrFail());
-    return redirect('/');
-});
-Route::get('/dev-logout', function () {
-    Auth::logout();
-    return redirect('/');
 });
 
 Route::middleware('guest')->group(function () {

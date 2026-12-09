@@ -31,8 +31,7 @@ class AuthController extends Controller
             'role'      => 'member',
         ]);
         Auth::login($user);
-        
-        return redirect()->intended('/home')->with(
+        return redirect()->route('home')->with(
             'success', 'Registration successful. Welcome to TokAPedia!'
         );
     }
@@ -46,21 +45,20 @@ class AuthController extends Controller
             'login' => 'required|string',
             'password' => 'required|string',
         ]);
-
         $field = filter_var($request->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
         if (Auth::attempt([$field => $request->login, 'password' => $request->password])) {
             $request->session()->regenerate();
-            return redirect()->intended('/home');
+            return redirect()->intended('home');
         }
 
         return back()->withErrors([
             'login' => 'Email/Username or password is incorrect.',
         ])->withInput($request->only('login'));
     }
-
+    
     public function logout(Request $request) {
         Auth::logout();
-        return redirect()->intended('/login');
+        return redirect()->route('login');
     }
 }
